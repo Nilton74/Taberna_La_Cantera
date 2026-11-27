@@ -2,13 +2,18 @@
 
 Sitio web estático adaptable para Taberna La Cantera.
 
+## Enlaces del proyecto
+
+- **Repositorio de GitHub (público):** https://github.com/Nilton74/Taberna_La_Cantera
+- **Sitio web en GitHub Pages:** https://nilton74.github.io/Taberna_La_Cantera/
+
 ## Páginas
 - `index.html`: inicio.
 - `views/galeria.html`: galería gastronómica con visor de fotografías ampliadas.
 - `views/presupuesto.html`: formulario de presupuesto.
 - `views/contacto.html`: dirección y mapa.
 
-## Galería interactiva (sin JavaScript)
+## Galería interactiva 
 - Pulsa una fotografía para ampliarla y ver el nombre y la descripción del plato.
 - Usa las flechas ‹ › del visor para cambiar de plato (la navegación es circular).
 - Cierra con el botón ×, pulsando fuera de la imagen o con el botón Atrás del navegador.
