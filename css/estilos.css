@@ -1,0 +1,421 @@
+/* ==========================================================
+   Taberna La Cantera - Hoja de estilos única del sitio
+   Paleta: burdeos (principal) + verde botella
+   (complementario), más blanco y negro.
+   ========================================================== */
+
+/* ---------- Variables de diseño ---------- */
+:root {
+    --principal: #6b1d2a;
+    --complementario: #1f5f55;
+    --negro: #10181b;
+    --blanco: #ffffff;
+    --fondo: #faf6f1;
+    --borde: #e3d9d0;
+    --ancho-max: 1100px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Columna a pantalla completa: permite que el footer quede al pie */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--negro);
+    background-color: var(--fondo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--principal);
+    line-height: 1.25;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 2.2rem;
+}
+
+h2 {
+    margin-top: 2.5rem;
+    font-size: 1.6rem;
+}
+
+a {
+    color: var(--principal);
+}
+
+/* Foco visible para navegación con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--complementario);
+    outline-offset: 2px;
+}
+
+/* Centra y limita el ancho del contenido (se usa en header y main) */
+.contenedor {
+    width: 100%;
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+/* ---------- Cabecera y navegación ---------- */
+header {
+    background-color: var(--principal);
+}
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.logotipo {
+    color: var(--blanco);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    color: var(--blanco);
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Página en la que se encuentra el usuario */
+.menu a[aria-current="page"] {
+    background-color: var(--blanco);
+    color: var(--principal);
+    font-weight: 700;
+}
+
+/* ---------- Contenido principal ---------- */
+/* flex: 1 hace que main ocupe el espacio libre y empuje el footer abajo */
+main {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Botones (enlaces y botones de formulario) */
+.boton {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--complementario);
+    border-radius: 6px;
+    background-color: var(--complementario);
+    color: var(--blanco);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    border-color: #17483f;
+    background-color: #17483f;
+}
+
+.boton--secundario {
+    background-color: transparent;
+    border-color: var(--principal);
+    color: var(--principal);
+}
+
+.boton--secundario:hover {
+    border-color: var(--principal);
+    background-color: var(--principal);
+    color: var(--blanco);
+}
+
+/* ---------- Página de inicio ---------- */
+.presentacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.presentacion img {
+    border-radius: 8px;
+}
+
+.carta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.carta li {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--complementario);
+    background-color: var(--blanco);
+}
+
+.carta h3 {
+    margin-top: 0;
+}
+
+.pasos {
+    padding-left: 1.5rem;
+}
+
+.pasos li {
+    margin-bottom: 0.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--blanco);
+}
+
+caption {
+    padding-bottom: 0.75rem;
+    text-align: left;
+    font-weight: 700;
+}
+
+th,
+td {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--borde);
+    text-align: left;
+}
+
+thead th {
+    background-color: var(--principal);
+    color: var(--blanco);
+}
+
+/* ---------- Página de galería ---------- */
+/* Todas las miniaturas comparten proporción 3:2 sin deformarse */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.galeria img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ---------- Página de presupuesto ---------- */
+.formulario {
+    max-width: 600px;
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background-color: var(--blanco);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.campo label {
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #7a8a8f;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* Marca el campo erróneo solo cuando el usuario ya ha escrito algo */
+input:invalid:not(:placeholder-shown) {
+    border-color: var(--complementario);
+    border-width: 2px;
+}
+
+.campo--check {
+    flex-direction: row;
+    align-items: center;
+}
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ---------- Página de contacto ---------- */
+.contacto {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+}
+
+.contacto h2 {
+    margin-top: 0;
+}
+
+.contacto address {
+    font-style: normal;
+}
+
+.contacto img,
+.contacto .mapa {
+    display: block;
+    width: 100%;
+    min-height: 320px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.contacto .mapa {
+    height: 450px;
+}
+
+/* ---------- Pie de página ---------- */
+footer {
+    padding: 1.5rem;
+    background-color: var(--negro);
+    color: var(--blanco);
+    text-align: center;
+}
+
+.redes {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+/* Los iconos miden 48x48 px; aquí se reducen mediante CSS */
+.redes img {
+    width: 40px;
+    height: 40px;
+}
+
+.redes a:hover img {
+    transform: scale(1.12);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* ---------- Diseño responsive ---------- */
+@media (max-width: 768px) {
+    .cabecera {
+        flex-direction: column;
+    }
+
+    .presentacion,
+    .contacto {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* ---------- Galería gastronómica mejorada ---------- */
+.galeria-contenido { padding-top: 2.5rem; }
+.galeria-intro { max-width: 720px; margin: 0 auto 2rem; text-align: center; }
+.galeria-intro .ceja { margin-bottom: .35rem; color: var(--complementario); font-size: .75rem; font-weight: 800; letter-spacing: .16em; }
+.galeria-intro h1 { margin-bottom: .6rem; }
+.galeria-intro > p:last-child { color: #596064; }
+.galeria { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 1.35rem; }
+.plato-card { overflow: hidden; border: 1px solid var(--borde); border-radius: 12px; background: var(--blanco); box-shadow: 0 5px 18px rgba(16, 24, 27, .06); transition: transform .22s ease, box-shadow .22s ease; }
+.plato-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(16, 24, 27, .13); }
+.plato-abrir { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: #211b18; cursor: zoom-in; }
+.plato-abrir img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s ease, opacity .3s ease; }
+.plato-abrir:hover img, .plato-abrir:focus-visible img { transform: scale(1.055); opacity: .82; }
+.plato-overlay { position: absolute; inset: auto 0 0; display: flex; justify-content: flex-end; padding: 2.5rem .9rem .8rem; color: #fff; font-size: .85rem; font-weight: 700; text-shadow: 0 1px 5px #000; background: linear-gradient(transparent, rgba(0,0,0,.62)); opacity: 0; transition: opacity .2s ease; }
+.plato-abrir:hover .plato-overlay, .plato-abrir:focus-visible .plato-overlay { opacity: 1; }
+.plato-card h2 { margin: .9rem 1rem .2rem; color: var(--principal); font-size: 1.08rem; }
+.plato-card > p { min-height: 2.8em; margin: 0 1rem 1rem; color: #596064; font-size: .92rem; }
+
+/* Visor modal */
+/* Visor sin JavaScript: se muestra cuando la URL apunta a su id (:target) */
+body:has(.visor:target) { overflow: hidden; }
+.visor { position: fixed; z-index: 1000; inset: 0; display: none; place-items: center; padding: 1rem; background: rgba(8, 10, 12, .94); }
+.visor:target { display: grid; animation: visor-entrada .22s ease; }
+@keyframes visor-entrada { from { opacity: 0; } to { opacity: 1; } }
+.visor-fondo { position: absolute; inset: 0; cursor: zoom-out; }
+.visor-panel { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; width: min(100%, 1120px); max-height: 100%; }
+.visor-figura { min-width: 0; margin: 0; text-align: center; }
+.visor-figura img { display: block; width: 100%; max-height: min(72vh, 760px); object-fit: contain; border-radius: 8px; }
+.visor-figura figcaption { padding: .8rem .5rem 0; color: #fff; }
+.visor-figura h2 { margin: 0 0 .25rem; color: #fff; font-size: clamp(1.15rem, 3vw, 1.65rem); }
+.visor-figura p { margin: 0; color: #e5e5e5; }
+.visor-figura .visor-contador { display: inline-block; margin-top: .45rem; color: #c9c9c9; font-size: .8rem; }
+.visor-cerrar, .visor-flecha { display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: #fff; text-decoration: none; background: rgba(255,255,255,.12); cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.visor-cerrar:hover, .visor-flecha:hover { background: var(--principal); transform: scale(1.06); }
+.visor-cerrar { position: absolute; z-index: 2; top: -.65rem; right: -.65rem; width: 44px; height: 44px; font-size: 1.8rem; line-height: 1; }
+.visor-flecha { width: 46px; height: 46px; font-size: 2rem; }
+@media (max-width: 600px) {
+    .visor { padding: .65rem; }
+    .visor-panel { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: .3rem; }
+    .visor-flecha { width: 36px; height: 36px; font-size: 1.55rem; }
+    .visor-cerrar { top: -1.1rem; right: -.2rem; width: 38px; height: 38px; }
+    .visor-figura img { max-height: 65vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .plato-card, .plato-abrir img, .plato-overlay, .visor-cerrar, .visor-flecha { transition: none; }
+    .visor:target { animation: none; }
+}

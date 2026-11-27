@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Presupuesto | Taberna La Cantera</title>
+    <!-- Hoja de estilos única compartida por todas las páginas -->
+    <link rel="stylesheet" href="../css/estilos.css">
+    <!-- Icono que se muestra en la pestaña del navegador -->
+    <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+    <!-- Cabecera común: nombre del sitio y menú; la página activa se resalta con aria-current -->
+    <header>
+        <div class="contenedor cabecera">
+            <a class="logotipo" href="../index.html">Taberna La Cantera</a>
+            <nav aria-label="Navegación principal">
+                <ul class="menu">
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="presupuesto.html" aria-current="page">Presupuesto</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Contenido propio de cada página; main ocupa el espacio libre y empuja el footer al fondo -->
+    <main class="contenedor">
+        <h1>Solicita tu presupuesto</h1>
+        <p>Cuéntanos qué celebración tienes en mente (comida de empresa, boda, comunión…) y te enviaremos una propuesta de menú en un máximo de 48 horas laborables.</p>
+        <!-- Formulario único: la validación se delega en atributos HTML5 (required, pattern, type) -->
+        <form class="formulario" action="presupuesto.html" method="get">
+            <div class="campo">
+                <label for="nombre">Nombre (obligatorio)</label>
+                <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="20" pattern="[A-Za-zÁÉÍÓÚÜáéíóúüÑñ]{3,20}" placeholder="Ej.: Laura" title="Entre 3 y 20 letras, sin números ni espacios">
+            </div>
+            <div class="campo">
+                <label for="telefono">Teléfono (obligatorio)</label>
+                <input type="tel" id="telefono" name="telefono" required inputmode="numeric" pattern="[0-9]{9}" placeholder="Ej.: 924123456" title="Exactamente 9 dígitos, sin espacios ni prefijo">
+            </div>
+            <div class="campo">
+                <label for="email">Correo electrónico (obligatorio)</label>
+                <input type="email" id="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" placeholder="nombre@correo.es" title="Un correo con formato válido, por ejemplo nombre@correo.es">
+            </div>
+            <div class="campo">
+                <label for="info">Más información (opcional)</label>
+                <textarea id="info" name="info" rows="5" maxlength="500" placeholder="Tipo de evento, número de comensales, fecha prevista…" title="Campo opcional para añadir datos adicionales"></textarea>
+            </div>
+            <div class="campo campo--check">
+                <input type="checkbox" id="privacidad" name="privacidad" required>
+                <label for="privacidad">He leído y acepto la política de privacidad (obligatorio)</label>
+            </div>
+            <div class="botones">
+                <button class="boton" type="submit">Enviar</button>
+                <button class="boton boton--secundario" type="reset">Limpiar</button>
+            </div>
+        </form>
+    </main>
+    <!-- Pie común: enlaces a redes sociales (iconos PNG transparentes) y copyright -->
+    <footer>
+        <ul class="redes">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/img/facebook.png" alt="Perfil de Taberna La Cantera en Facebook" width="48" height="48"></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/img/instagram.png" alt="Perfil de Taberna La Cantera en Instagram" width="48" height="48"></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/img/youtube.png" alt="Canal de Taberna La Cantera en YouTube" width="48" height="48"></a></li>
+        </ul>
+        <!-- Aviso de copyright -->
+        <p>&copy; 2026 Taberna La Cantera. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

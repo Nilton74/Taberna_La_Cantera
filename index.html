@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio | Taberna La Cantera</title>
+    <!-- Hoja de estilos única compartida por todas las páginas -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Icono que se muestra en la pestaña del navegador -->
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Cabecera común: nombre del sitio y menú; la página activa se resalta con aria-current -->
+    <header>
+        <div class="contenedor cabecera">
+            <a class="logotipo" href="index.html">Taberna La Cantera</a>
+            <nav aria-label="Navegación principal">
+                <ul class="menu">
+                    <li><a href="index.html" aria-current="page">Inicio</a></li>
+                    <li><a href="views/galeria.html">Galería</a></li>
+                    <li><a href="views/presupuesto.html">Presupuesto</a></li>
+                    <li><a href="views/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Contenido propio de cada página; main ocupa el espacio libre y empuja el footer al fondo -->
+    <main class="contenedor">
+        <h1>Cocina extremeña de producto en Badajoz</h1>
+        <!-- Apartado 1: presentación del restaurante (texto + imagen destacada) -->
+        <section class="presentacion">
+            <div>
+                <h2>Quiénes somos</h2>
+                <p>La Cantera es una taberna familiar en el centro de Badajoz. Cocinamos con producto de la dehesa y de huerta cercana: jamón ibérico, torta del Casar, carnes a la brasa y postres hechos cada mañana.</p>
+                <p>Abrimos para comidas y cenas, y también preparamos celebraciones y comidas de empresa con menús cerrados.</p>
+                <a class="boton" href="views/presupuesto.html">Solicita presupuesto para tu evento</a>
+            </div>
+            <img src="assets/img/imagen1.jpg" alt="Torta del Casar con tostas servida en un plato blanco sobre mantel burdeos" width="1200" height="800">
+        </section>
+        <!-- Apartado 2: carta resumida en tarjetas (lista no ordenada) -->
+        <section>
+            <h2>Nuestra carta</h2>
+            <ul class="carta">
+                <li>
+                    <h3>Entrantes</h3>
+                    <p>Torta del Casar, jamón ibérico y croquetas caseras.</p>
+                </li>
+                <li>
+                    <h3>Carnes a la brasa</h3>
+                    <p>Secreto, presa y solomillo ibérico con guarnición de temporada.</p>
+                </li>
+                <li>
+                    <h3>Pescados y arroces</h3>
+                    <p>Bacalao confitado y arroces melosos por encargo.</p>
+                </li>
+                <li>
+                    <h3>Postres caseros</h3>
+                    <p>Tarta de queso, leche frita y dulces típicos de la región.</p>
+                </li>
+            </ul>
+        </section>
+        <!-- Apartado 3: pasos para reservar (lista ordenada, el orden importa) -->
+        <section>
+            <h2>Cómo reservar</h2>
+            <ol class="pasos">
+                <li>Elige el día y el número de comensales.</li>
+                <li>Llámanos o rellena el formulario de presupuesto.</li>
+                <li>Te confirmamos disponibilidad y menú en un máximo de 48 horas.</li>
+                <li>Llega a tu mesa: nosotros nos encargamos del resto.</li>
+            </ol>
+        </section>
+        <!-- Apartado 4: menús y precios (tabla de datos) -->
+        <section>
+            <h2>Menús y precios</h2>
+            <table>
+                <caption>Precios por persona, IVA incluido</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Menú</th>
+                        <th scope="col">Qué incluye</th>
+                        <th scope="col">Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Menú del día</th>
+                        <td>Primero, segundo, postre y bebida</td>
+                        <td>14,50 €</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Menú de grupo (desde 10 personas)</th>
+                        <td>Entrantes para compartir, principal y postre</td>
+                        <td>28,00 €</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Menú degustación</th>
+                        <td>Seis pases de cocina con maridaje</td>
+                        <td>42,00 €</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <!-- Pie común: enlaces a redes sociales (iconos PNG transparentes) y copyright -->
+    <footer>
+        <ul class="redes">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/facebook.png" alt="Perfil de Taberna La Cantera en Facebook" width="48" height="48"></a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/instagram.png" alt="Perfil de Taberna La Cantera en Instagram" width="48" height="48"></a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/youtube.png" alt="Canal de Taberna La Cantera en YouTube" width="48" height="48"></a></li>
+        </ul>
+        <!-- Aviso de copyright -->
+        <p>&copy; 2026 Taberna La Cantera. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
